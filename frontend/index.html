@@ -1,20 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>QuickBite Restaurant</title>
+  <meta charset="UTF-8">
+  <title>QuickBites</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>🍽️ QuickBite Restaurant</h1>
-  <p>Order your favorite food easily!</p>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">QuickBites 🍔</div>
+    <nav>
+  <a href="#home">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="#about">About</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+  <span class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></span>
+</nav>
 
-  <div class="menu">
-    <button onclick="orderFood('Burger')">Burger - ₹120</button>
-    <button onclick="orderFood('Pizza')">Pizza - ₹250</button>
-    <button onclick="orderFood('Pasta')">Pasta - ₹180</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Delicious Bites, Freshly Served 🍰</h1>
+      <p>Sweet treats & savory snacks — ready when you are!</p>
+      <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+  <h2>Fresh From The Ocean 🌊</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+      <img src="https://sp-ao.shortpixel.ai/client/to_auto,q_lossless,ret_img,w_735/https://www.thetakeiteasychef.com/wp-content/uploads/2017/12/KFF-FI1-Compressed.jpg">
+      <h3>Fish Fry</h3>
+      <p>Golden crispy fresh sea fish.</p>
+      <span>$12.99</span>
+      <button class="btn-small" onclick="addToCart('Fish Fry', 12.99)">Order Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://c.ndtvimg.com/2020-07/09ig7vjo_prawns_625x300_10_July_20.jpg">
+      <h3>Prawn Fry</h3>
+      <p>Spicy coastal style prawns.</p>
+      <span>$15.99</span>
+      <button class="btn-small" onclick="addToCart('Prawn Fry', 15.99)">Order Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.foodandwine.com/thmb/jNgjxlaFGaTk5G1gFvMONL3RW1k=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/How-to-Grill-Lobster-FT-BLOG0323-c72b33da46d946a38abe68d0b99fc17b.jpg">
+      <h3>Grilled Lobster</h3>
+      <p>Butter garlic grilled lobster.</p>
+      <span>$29.99</span>
+      <button class="btn-small" onclick="addToCart('Grilled Lobster', 29.99)">Order Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb92">
+      <h3>Calamari Rings</h3>
+      <p>Crispy squid rings.</p>
+      <span>$13.49</span>
+      <button class="btn-small" onclick="addToCart('Calamari Rings', 13.49)">Order Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://kitchenofdebjani.com/wp-content/uploads/2022/08/Creamy-Butter-Garlic-Crab-Recipe-debjanir-rannaghar.jpg">
+      <h3>Garlic Butter Crab</h3>
+      <p>Fresh crab tossed in butter sauce.</p>
+      <span>$24.99</span>
+      <button class="btn-small" onclick="addToCart('Garlic Butter Crab', 24.99)">Order Now</button>
+    </div>
+
+    
+
   </div>
+</section>
 
-  <script src="script.js"></script>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+  <h2>About QuickSeaBites 🌊</h2>
+  <p>
+    Located in the heart of Nagapattinam, QuickSeaBites brings you the 
+    freshest seafood directly from the ocean to your plate.
+    Our chefs specialize in authentic coastal flavors,
+    serving fish fry, prawn delicacies, lobster grills, and more.
+  </p>
+</section>
+
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+  <h2>Seafood Gallery 🦞</h2>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXHOtA6nlzJQjhaHGhdCSaZ5MPdGEq1SfrCQ&s">
+    <img src="https://cdn.shopify.com/s/files/1/0593/9068/9432/files/Squid-65_480x480.jpg?v=1693658436">
+    <img src="https://www.solitarytraveller.com/wp-content/uploads/2020/10/seafood_indian-1024x768.jpg">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbgvq7HFsBL6BNpOP98KiFcF_40KD3QQY4kg&s">
+    <img src="https://visesham.com/wp-content/uploads/2025/12/visesham-food-5-1024x1536.webp">
+  </div>
+</section>
+
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+  <h2>Contact Us 📞</h2>
+
+  <p><strong>Email:</strong> quickseabites@gmail.com</p>
+  <p><strong>Phone:</strong> 7339565640</p>
+  <p><strong>Address:</strong> Kadambadi, Nagapattinam, 611001</p>
+
+  <form>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea placeholder="Your Message"></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+</section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 QuickBites • Made with ❤️
+  </footer>
+  
+  <div class="cart-panel" id="cart">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <h3>Total: $<span id="cart-total">0</span></h3>
+  <button onclick="toggleCart()" class="btn">Close</button>
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
